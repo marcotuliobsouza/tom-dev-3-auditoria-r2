@@ -1,0 +1,449 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index b753bff..5a5b143 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -2,6 +2,10 @@
+ 
+ Formato: data, o que mudou, por quê. Mais novo no topo.
+ 
++## 2026-12-24
++- **Tom Dev 3.0, rodada 3 de correções (branch isolada, não é aprovação final):** precedência única detalhada em 5 níveis no `README.md`, `METODO.md` e rastreabilidade (TRAVAS FIXAS; decisões do CEO aprovadas e registradas; `METODO.md`; demais documentos; skills), com proposta pendente sem substituir decisão vigente; entrada única do 08 uniformizada, com `PRODUCT.md` e `DESIGN.md` definidos como contexto adicional proibido, registro das referências escolhidas e dos pontos elogiados no Combinado aprovado e gravação da revisão no git antes de comunicar o resultado; dependências D1 a D6 reconferidas e plano de validação operacional (testes reais pendentes) em `docs/simulacao-controlada-tom-dev-3-0.md`. `CARTAO.md` não alterado.
++- **Tom Dev 3.0, rodada 3, Parte B (PROPOSTA PARA APROVAÇÃO — PENDENTE DE APROVAÇÃO DO CEO):** diagnóstico, proposta e impactos da arquitetura do ecossistema em `docs/proposta-arquitetura-ecossistema-tom-dev-3-0.md` (3 camadas, pesquisa proativa, eficiência e cotas, fluxo de 12 etapas, proteção contra retrabalho). Não é regra e não altera nenhum arquivo normativo.
++ (proposta na branch isolada homolog/tom-dev-3-0 — PENDENTE DE APROVAÇÃO FINAL DO CEO)
+ ## 2026-12-23
+ - **Tom Dev 3.0, rodada 2 de correções (branch isolada, não é aprovação final):** precedência com decisões aprovadas separadas de propostas pendentes; Combinado e autonomia esclarecidos; entrada única do revisor 08; limite de 1 pedido de decisão ou entrega por dia por produto restaurado (retirado sem decisão do CEO no L2); simulação documental; classificação de consumo em dado medido, não medido e possibilidade de medição.
+  (proposta na branch isolada homolog/tom-dev-3-0 — PENDENTE DE APROVAÇÃO FINAL DO CEO)
+diff --git a/METODO.md b/METODO.md
+index f861c10..4372ee8 100644
+--- a/METODO.md
++++ b/METODO.md
+@@ -1,6 +1,6 @@
+ # Método Tom Dev · a regra que manda (versão 3, 14/12/2026; 12 regras, aprovado pelo Marco com "Pode juntar"; regras 9 e 12 ampliadas em 14/12/2026 por ordem do Marco, ADR 0020)
+ 
+-Vale para **todo produto e toda categoria**: app, site, plataforma ou sistema de gestão, jogo, overlay de live, os de hoje e os que vierem. Se algo contradiz esta página, vale esta página, **exceto** as TRAVAS FIXAS do `CARTAO.md`, que valem acima de tudo (ordem de precedência no `README.md`). Ela só muda por PR neste repositório, com ADR.
++Vale para **todo produto e toda categoria**: app, site, plataforma ou sistema de gestão, jogo, overlay de live, os de hoje e os que vierem. Se algo contradiz esta página, vale esta página, **exceto** os níveis acima dela na ordem de precedência única do `README.md`: as TRAVAS FIXAS do `CARTAO.md` (nível 1) e as decisões do CEO formalmente aprovadas e registradas (nível 2). Os demais documentos, as instruções complementares e as skills vêm abaixo desta página. Ela só muda por PR neste repositório, com ADR.
+ 
+ ## 1. Os 4 momentos de entrega com o Marco
+ | Momento | O que ele recebe | O que ele responde |
+@@ -34,7 +34,7 @@ O que for de um nicho só (jogo, live, zonas, 5 segundos, papéis 09 a 14, game
+ 3. **Os portões são escritos antes do código, por quem não constrói.** A peça 0 de cada entrega é um PR de testes, feito pelo QA: pixel, fluxo real em "/" (Playwright), contrato da API e anti-atalho. O construtor não pode mexer em testes/portao/, e o CI reprova se ele mexer.
+ 4. **Uma peça = 1 PR = 1 agente novo.** O limite é de 400 linhas de código alteradas (sem contar lockfile, imagens de base e dados de teste), uma tela ou uma função, e até 1 dia de trabalho. Visual e back end nunca vão no mesmo PR. O agente é aberto para a peça e encerrado no merge para a homolog. Relatório de rodada não entra no PR de código: fica num comentário curto do PR.
+ 5. **No máximo 2 voltas por peça e 3 por entrega; bateu o limite, entrega o melhor pronto e segue.** Se a peça reprovar na 2ª volta, ou a entrega chegar à 3ª abaixo do nível da referência, vale a Trava 2 do `CARTAO.md` (17/12/2026): pare só nessa peça, **entregue ao Marco o melhor resultado pronto**, em linguagem simples, e **siga sozinho para a próxima entrega**. O CTO escreve a causa em 3 linhas, registra o erro no Tom Dev (`docs/licoes.md`, com causa e solução) e troca a abordagem sozinho para a próxima tentativa dessa peça (produto pronto, outro modelo, asset licenciado, outra divisão ou técnica). Se 2 tentativas falharem pelo mesmo motivo, teste a ideia de base antes de tentar de novo (`docs/regras-ceo-tom-dev-3-0.md`, seção 3). O Marco nunca recebe a pergunta "posso fazer a rodada 4?". Erro que um bot achar, em qualquer produto, o próprio bot resolve antes de chegar ao Marco. Trocar abordagem não zera a contagem.
+-6. **Revisor independente, com aprovado ou reprovado por item.** É uma instância nova. **Entrada única do 08:** o 08 recebe **somente o entregável real** (prints, capturas reais e diff) **e o Combinado aprovado**. **A rubrica já pertence ao revisor** e não vai no pedido. É proibido enviar expectativas, justificativas, avisos, defesas, notas, a lista anterior ou avaliações anteriores. Fidelidade não tem nota média: cada item passa ou não passa. O revisor é **outro agente e outro modelo** que o autor (só ecossistema xAI: um agente Grok novo, em outra conversa, decisão do Marco de 16/12/2026; a nota dele só vale **calibrado 6/6** no banco às cegas de peças que o Marco já julgou, linha "Calibração:" no 08, `modelos/calibracao/ROTEIRO.md`), porque o modelo tende a aprovar o que ele mesmo gerou. Quando o produto não mostra o modelo, valem outro agente e outra conversa, com o aviso "independência de modelo não comprovada" (ADR 0022, ajuste de 16/12/2026). Em peça visual, dois itens são obrigatórios: **no nível da referência escolhida pelo Marco, lado a lado**, e **teste dos 3 segundos** (uma coisa principal por momento da tela). Se um deles não passa, a peça não passa, por melhor que esteja o resto.
++6. **Revisor independente, com aprovado ou reprovado por item.** É uma instância nova. **Entrada única do 08:** o 08 recebe **somente o entregável real** (prints, capturas reais e diff) **e o Combinado aprovado**. **A rubrica já pertence ao revisor** e não vai no pedido. É proibido enviar expectativas, justificativas, avisos, defesas, notas, a lista anterior, avaliações anteriores ou direcionamento do responsável pela execução. **`PRODUCT.md` e `DESIGN.md` não são entrada do 08:** são documentos do produto, e mandá-los no pedido é contexto adicional proibido. O que o 08 precisa deles já está com ele (a lista de vetos pertence ao revisor) ou escrito no Combinado aprovado (referências escolhidas, pedidos e pontos elogiados pelo Marco). O Combinado aprovado registra as referências escolhidas pelo Marco e os pontos que ele elogiou, para o 08 conferir a preservação. **Revisor novo a cada rodada**, respeitando as regras de modelo e a calibração 6/6 já estabelecidas. A revisão é registrada no git (`revisoes/<entrega>/08-<data>.md`) antes de o resultado ser comunicado. Fidelidade não tem nota média: cada item passa ou não passa. O revisor é **outro agente e outro modelo** que o autor (só ecossistema xAI: um agente Grok novo, em outra conversa, decisão do Marco de 16/12/2026; a nota dele só vale **calibrado 6/6** no banco às cegas de peças que o Marco já julgou, linha "Calibração:" no 08, `modelos/calibracao/ROTEIRO.md`), porque o modelo tende a aprovar o que ele mesmo gerou. Quando o produto não mostra o modelo, valem outro agente e outra conversa, com o aviso "independência de modelo não comprovada" (ADR 0022, ajuste de 16/12/2026). Em peça visual, dois itens são obrigatórios: **no nível da referência escolhida pelo Marco, lado a lado**, e **teste dos 3 segundos** (uma coisa principal por momento da tela). Se um deles não passa, a peça não passa, por melhor que esteja o resto.
+ 7. **Pedido ao agente sem contradição.** Todo pedido de ajuste segue o formato "elemento · Desenho = valor · App = valor", e o pedido não pode proibir o que exige. Se o valor do desenho não existe nos tokens, o token entra no mesmo PR do desenho, na fase do desenho.
+ 8. **Com o Marco, só nas 5 aprovações obrigatórias (autonomia do CEO, 17/12/2026):** (1) publicar em produção, (2) gastar dinheiro ou compra, (3) enviar mensagem a clientes ou terceiros, (4) mudar regras do padrão, (5) decisão real de negócio que só o dono sabe. Os 4 momentos da seção 1 (Combinado, Desenho em código, Conferido, Gasto) continuam como pontos de entrega e escolha de gosto ou referência, sem parar o projeto esperando resposta intermediária. Quando o Combinado precisa do OK do Marco antes de começar está em "Combinado, escolhas intermediárias e as 5 aprovações", no fim desta página. A autonomia do bot nunca autoriza gasto, publicação, mensagem a terceiros, mudança do padrão ou decisão exclusiva do dono. Fora disso, só um bloqueio real que precisa da decisão dele, em uma frase. Toda pergunta traz a recomendação do bot. Rodada que reprovou não vira mensagem. É no máximo **1 pedido de decisão ou entrega por dia por produto** (regra de 14/12/2026, mantida: nenhuma decisão do CEO a retirou). Aviso curto de andamento vai quando houver novidade, sem esperar ele perguntar; durante a live, em tempo real. **Nada imperfeito chega ao Marco:** só o que está pronto e aprovado no nível da referência, o melhor pronto após o limite da Trava 2, ou uma decisão que é dele. Tudo em português do Brasil simples.
+ 9. **O custo é medido por peça.** Antes de abrir o agente, o CTO estima as execuções (por exemplo, "1 PR · até 2 execuções"). Se passar de 2 vezes a estimativa, ele para e reavalia. Com o uso da semana em 70% ou mais, só termina a peça que está aberta, e nada novo começa sem o OK do Marco. **Economia do limite semanal faz parte do trabalho impecável:** reaproveite o que já existe (pronto, componente, teste, agente da mesma peça), nunca 2 agentes para a mesma coisa, nenhuma volta desperdiçada.
+diff --git a/README.md b/README.md
+index 252bc89..b7691fd 100644
+--- a/README.md
++++ b/README.md
+@@ -6,18 +6,22 @@ A Tom Dev é a empresa de software do Marco (desde 05/12/2026). Este repositóri
+ 
+ ## Comece aqui
+ 0. **`CARTAO.md`** — 1 minuto: quem faz o quê, as travas, o congelamento de regras até 15/01/2027 e a regra do Marco antes de ferramenta nova.
+-1. **`METODO.md`** — a regra que manda: os portões do Marco, o ciclo de 8 passos, as 12 regras, as fases e portões e o que o CI obriga. Se algo contradiz o `METODO.md`, vale o `METODO.md`, respeitada a ordem de precedência abaixo.
++1. **`METODO.md`** — a regra que manda: os portões do Marco, o ciclo de 8 passos, as 12 regras, as fases e portões e o que o CI obriga. Se algo contradiz o `METODO.md`, vale o `METODO.md`, respeitada a ordem de precedência abaixo (os níveis 1 e 2 vêm antes dele).
+ 2. **Marco:** `docs/como-o-marco-usa.md` (10 linhas).
+ 3. **Bot de produto:** skills `tom-dev-organograma` + `cto-produto` (texto oficial em `modelos/bots/`), depois `METODO.md` e a trilha do produto.
+ 4. **Agente que constrói (Grok Build):** o bloco obrigatório do `AGENTS.md` do produto + `TRILHA.md`; abra aqui só o arquivo do assunto.
+ 5. **Produto novo:** `modelos/LEIA-ME.md`.
+ 
+-**Ordem de precedência única (vale para todo arquivo e toda skill):**
+-1. **TRAVAS FIXAS do `CARTAO.md`** (17/12/2026): acima de qualquer outra regra.
+-2. **Demais regras vigentes e já aprovadas pelo CEO** que estão na `main`: o resto do `CARTAO.md`, o `METODO.md` e os outros arquivos do padrão.
+-3. **Skills dos bots:** não guardam regra; só apontam para este repositório.
++**Ordem de precedência única (vale para todo arquivo e toda skill; em conflito, vence o nível de número menor):**
++1. **`CARTAO.md`: TRAVAS FIXAS** (17/12/2026): travas fixas e inegociáveis, acima de qualquer outra regra.
++2. **Decisões do CEO formalmente aprovadas e registradas:** o restante do `CARTAO.md` (papéis, travas do CI, só ecossistema xAI, congelamento de regras até 15/01/2027) e as demais decisões do Marco registradas no padrão da `main` ou em ADR.
++3. **`METODO.md` e o padrão operacional aprovado,** respeitando os níveis 1 e 2.
++4. **Demais documentos e instruções complementares** do padrão (`docs/`, `modelos/`, `trilhas/`), respeitando os níveis anteriores.
++5. **Skills dos bots:** não criam nem substituem regras; apenas apontam para as fontes oficiais deste repositório.
+ 
+-**Proposta pendente não substitui regra vigente.** Tudo o que está nesta branch `homolog/tom-dev-3-0` e ainda não foi aprovado pelo Marco (inclusive a consolidação das regras de 22/12/2026 e o CEO Intent Engine em `docs/regras-ceo-tom-dev-3-0.md`) é **proposta pendente**: não vale e não muda a ordem acima até o OK final do CEO. Depois desse OK, o texto aprovado passa a ser regra vigente e entra no nível 2.
++Esta ordem detalha a da rodada 2 sem mudar o que já valia: as TRAVAS FIXAS continuam no topo, as decisões aprovadas do CEO vêm antes do `METODO.md`, e as skills continuam sem guardar regra.
++
++**Proposta pendente não substitui decisão vigente.** Tudo o que está nesta branch `homolog/tom-dev-3-0` e ainda não foi aprovado pelo Marco (inclusive a consolidação das regras de 22/12/2026 e o CEO Intent Engine em `docs/regras-ceo-tom-dev-3-0.md`) é **proposta pendente**: não vale e não muda a ordem acima até o OK final do CEO. Depois desse OK, o texto aprovado passa a ser decisão ou regra vigente e entra no nível que lhe cabe (2, 3 ou 4).
+ 
+ ## Índice: um assunto, um arquivo
+ | Assunto | Arquivo único |
+diff --git a/docs/organograma.md b/docs/organograma.md
+index da8428d..890bd65 100644
+--- a/docs/organograma.md
++++ b/docs/organograma.md
+@@ -6,7 +6,7 @@
+ | **Marco** | dono e CEO | dá a ideia e o "feeling"; decide o negócio; é chamado só nas **5 aprovações obrigatórias** do `CARTAO.md` (`METODO.md`, regra 8) | não escreve código, não pensa no que falta |
+ | **Bot do produto** ("CTO & Produto", skill `cto-produto`) | **1 bot do Grok Bot por app** (TikTok Live, Vidrolar, Heder Torres e cada app novo), todos lendo este padrão | interpreta o Marco; pensa, pesquisa com fonte, planeja, comprova com imagem; orquestra; confere; apresenta | escrever código de produto; abrir Project sem ok; dar a nota do que ele mesmo briefou |
+ | **Construtor** | **1 agente de nuvem por vez** do Grok Build, no repositório do app | constrói só o aprovado; testa e se autoconfere; abre PR para a `homolog`; reporta em 8 linhas e é arquivado | rodar em paralelo, acordar sozinho, mudar o desenho aprovado |
+-| **Revisor independente (08)** | contexto limpo, só leitura, modelo forte | nota da rubrica sobre prints, PR-FAQ e diff, sem a defesa do autor; veto | produzir, corrigir, editar o que avalia |
++| **Revisor independente (08)** | contexto limpo, só leitura, modelo forte | nota da rubrica sobre o entregável real (prints, PR-FAQ, capturas reais e diff) e o Combinado aprovado; a rubrica já pertence ao revisor; sem a defesa, a justificativa ou o direcionamento do autor; veto | produzir, corrigir, editar o que avalia |
+ 
+ **O Marco dá a ideia; o time interpreta.** Exemplo que ele dá para mostrar o que quer não é especificação literal: o time entende a intenção, pesquisa e propõe algo **melhor que as referências**, com as melhores ferramentas e bibliotecas do mercado (`stack-e-infra.md`). Nunca um bot especialista por assunto: os papéis de trilha da seção abaixo são **etapas com cartão próprio**, uma por vez, não bots em paralelo.
+ 
+@@ -33,7 +33,7 @@ O bot **escala os papéis da trilha antes de construir**, um por vez, cada um co
+ | as outras | as 9 áreas acima | as saídas da tabela acima |
+ O Marco não escolhe os papéis; o bot informa em uma linha quem foi escalado. Papel que não se aplica (som, por exemplo) é dispensado por escrito no Combinado.
+ 
+-Política completa de modelos: `custo-e-limites.md`. A independência do 08 é regra dura: contexto limpo, só artefatos, nunca a mesma conversa que produziu (Amazon Bar Raiser, viés do juiz LLM; `fontes.md`).
++Política completa de modelos: `custo-e-limites.md`. A independência do 08 é regra dura: contexto limpo, entrada única (somente o entregável real e o Combinado aprovado), nunca a mesma conversa que produziu (Amazon Bar Raiser, viés do juiz LLM; `fontes.md`).
+ 
+ ## O que mudou e por quê
+ | Antes | Agora | Motivo |
+diff --git a/docs/proposta-arquitetura-ecossistema-tom-dev-3-0.md b/docs/proposta-arquitetura-ecossistema-tom-dev-3-0.md
+new file mode 100644
+index 0000000..7c095e7
+--- /dev/null
++++ b/docs/proposta-arquitetura-ecossistema-tom-dev-3-0.md
+@@ -0,0 +1,172 @@
++# Proposta · Arquitetura do ecossistema Tom Dev 3.0 (Parte B da Rodada 3)
++
++**PROPOSTA PARA APROVAÇÃO — PENDENTE DE APROVAÇÃO DO CEO.**
++Este documento é **diagnóstico, proposta e impactos**. Ele **não é regra**, não muda nenhuma regra vigente e não foi aplicado em nenhum arquivo normativo (`METODO.md`, `README.md`, `CARTAO.md`, skills). Vale a ordem de precedência única do `README.md`: enquanto o Marco não aprovar, nada daqui substitui decisão vigente. Preparação isolada na branch `homolog/tom-dev-3-0`, 24/12/2026.
++
++---
++
++## 5. Núcleo comum e especializações (3 camadas)
++
++### 5.1 Diagnóstico: o que já existe hoje
++
++| Camada proposta | O que já existe no padrão | Lacuna observada |
++| --- | --- | --- |
++| A · Núcleo comum | O `trilhas/README.md` já define duas camadas: **Núcleo** (`docs/`, `decisoes/`, `modelos/`, vale para todo produto) e **Trilha** (só o que muda por categoria). Governança e aprovações: `CARTAO.md`, `METODO.md`. Segurança e privacidade: `docs/seguranca.md`, `docs/juridico.md`. Custos e cotas: `docs/custo-e-limites.md`, `modelos/registro-consumo-cota.md`. Qualidade e auditoria: `docs/qualidade.md`, `modelos/skills/visual-qa/`, revisor 08, `scripts/`. Documentação, backup e rastreabilidade: `docs/rastreabilidade-tom-dev-3-0.md`, `modelos/ERRO-VIRA-REGRA.md`, backups em git. | Pesquisa tecnológica existe espalhada (`docs/descoberta.md`, `docs/fontes.md`, skill `pesquisador-fontes` da Academy), sem checklist único de avaliação. Publicação, suporte e manutenção depois do lançamento têm pouco detalhe. |
++| B · Especialistas reutilizáveis | Cartões de papel em `modelos/agentes/`: 00 pesquisador de mercado, 01 diretor de produto, 02 arquiteto, 03 diretor UI/UX, 04 frontend, 05 backend e segurança, 06 SEO e conversão, 07 QA, 08 revisor; papéis de jogo 09 a 14 (game designer, roteirista, diretor de arte, VFX, technical artist, som). Skills: `tom-dev-organograma`, `cto-produto` e as 9 da Academy (coordenador, especialista de linha, pesquisador de fontes, dados ERP, autor de manual, UX/UI, artista 3D, engenheiro realtime, QA porteiro). O `docs/organograma.md` diz: "Nunca um bot especialista por assunto: os papéis de trilha são etapas com cartão próprio, uma por vez, não bots em paralelo." | Marketing e lançamento só parcialmente (06 SEO). Manutenção e análise de desempenho sem papel próprio. |
++| C · Configurações por produto | Trilhas: `erp-gestao` (Vidrolar), `app-mobile` (Academy), `tempo-real-jogo-live` (TikTok Live), `site-institucional` (Heder). Bloco comum da Academy em `modelos/bots/academy-regras-comuns.md` (proposta). Cada produto guarda no próprio repositório marca, contexto e regras de negócio (`README.md`). | Não há trilha de "Softwares" (automação, APIs, dados) nem configuração escrita para Aurélia. Games hoje é jogo de live; Blender/Unreal para jogo fora de live não tem trilha. |
++
++### 5.2 Proposta
++
++- **Camada A · Núcleo comum** = o Núcleo que já existe, sem duplicar. Os 8 temas pedidos já têm arquivo, exceto pesquisa tecnológica (proposta: um checklist único, item 6) e pós-lançamento (proposta: seção de monitoramento na trilha, item 8).
++- **Camada B · Especialistas reutilizáveis** = os cartões `modelos/agentes/` e as skills atuais, usados **como papéis/etapas**, um por vez, e **não** como bots novos. Mapeamento:
++  | Especialista pedido | Já coberto por |
++  | --- | --- |
++  | Pesquisa tecnológica | 00 pesquisador de mercado + `pesquisador-fontes` (Academy) |
++  | Arquitetura de software | 02 arquiteto de sistemas |
++  | Programação | 04 frontend, 05 backend; execução pelo Grok Build (Trava 1) |
++  | UX/UI e design | 03 diretor UI/UX + `ux-ui` (Academy) |
++  | Arte e produção 3D | 11 diretor de arte, 12 VFX, 13 technical artist + `artista-3d` |
++  | Testes e qualidade | 07 QA, 08 revisor + `qa-porteiro` |
++  | Segurança | 05 backend e segurança + `docs/seguranca.md` |
++  | Marketing e lançamento | 06 SEO e conversão (parcial) |
++  | Manutenção e desempenho | sem papel próprio; 07 QA mede desempenho |
++- **Camada C · Configurações individuais** = trilhas + arquivos do próprio produto. Proposta de conteúdo por produto:
++  | Produto/categoria | Necessidades próprias |
++  | --- | --- |
++  | Vidrolar | processos empresariais, financeiro, controles (trilha `erp-gestao`) |
++  | Academy | educação, conteúdo, experiência de aprendizagem (trilha `app-mobile` + bloco comum) |
++  | Games | gameplay, Blender, Unreal Engine, arte, animação, áudio, desempenho, publicação (hoje `tempo-real-jogo-live`) |
++  | Apps | interface, backend, banco, segurança, integrações, lojas (`app-mobile`) |
++  | Softwares | arquitetura, automação, APIs, dados, testes, manutenção (sem trilha hoje) |
++
++### 5.3 Impactos e recomendação
++- **Recomendação:** não criar bot novo nem camada nova de arquivos. Aproveitar Núcleo + Trilhas e os cartões existentes; só criar trilha nova quando um produto real precisar (o `CARTAO.md` já diz: ferramenta ou nicho novo, "cabe numa trilha? se não, decide o Marco").
++- **Impacto positivo:** menos arquivos para ler, menos cota, menos regra duplicada.
++- **Risco:** criar trilhas "Softwares" ou "Games" antes de existir produto gera estrutura parada. Por isso fica como opcional.
++- Não mexe nas 3 travas, nas 5 aprovações nem na restrição xAI.
++
++---
++
++## 6. Pesquisa proativa obrigatória
++
++### 6.1 Diagnóstico
++Já existem: "Referências de nível máximo" no `CARTAO.md` (repositórios de alto nível, docs oficiais, fontes consagradas); "pronto primeiro" no momento 1 do `METODO.md` (o que já existe pronto, grátis ou barato, testado); `docs/descoberta.md`; regra do CEO de 22/12 sobre fonte oficial (pendente). Falta um checklist único de avaliação antes de recomendar uma ferramenta.
++
++### 6.2 Proposta
++- Pesquisar **sob demanda do projeto**, não como rotina automática que gasta cota sozinha. Fontes: ferramentas comerciais e gratuitas, repositórios públicos do GitHub, frameworks, bibliotecas e SDKs, projetos open source, ferramentas de IA do ecossistema Grok/xAI (respeitando "só ecossistema xAI"), ferramentas de desenvolvimento, design, 3D e automação, pipelines usados pela indústria.
++- Exemplos concretos: games — motores (Unreal, Godot, three.js), Blender para modelagem, bibliotecas de animação e efeitos (Rive/Lottie, já citados no `CARTAO.md`), assets com licença clara; apps — frameworks de interface, bibliotecas de componentes, serviços de backend e autenticação, publicação nas lojas.
++- Resultado **proativo e objetivo** para o Marco: oportunidade + benefício + recomendação, em português simples, poucas linhas. Sem relatório longo.
++- **Checklist obrigatório de 8 critérios** antes de recomendar ou incorporar:
++  1. licença e permissão de uso comercial;
++  2. segurança e reputação;
++  3. manutenção e atividade do projeto;
++  4. compatibilidade com a stack do produto;
++  5. hardware e infraestrutura necessários;
++  6. custo total e limites (inclusive cota);
++  7. facilidade de manutenção;
++  8. qualidade comprovada (uso real, testes, referências).
++- **Comparação obrigatória:** "reutilizar solução pronta × construir do zero", com custo, prazo e risco de cada lado.
++
++### 6.3 Impactos
++- Ganho esperado (hipótese, não medido): menos construção do zero e menos retrabalho.
++- Risco: pesquisa virar gasto contínuo. Por isso a proposta limita a pesquisa à necessidade do projeto e ao orçamento semanal vigente (70%, 85%, reserva de 20%).
++
++---
++
++## 7. Diagnóstico de eficiência e política mensurável de cotas
++
++### 7.1 Diagnóstico honesto do estado atual
++- **Dado medido** já registrado: 09/12/2026, 69,5% do limite semanal (Grok Build ≈ 81% desse uso); 16/12/2026, 96,3%.
++- Semana de 17 a 23/12/2026: **dado não medido**.
++- Causas de desperdício já registradas no padrão (`docs/custo-e-limites.md`, "Dados que motivaram as regras"): Projects acordando sozinhos, muitas refações, correções mandadas uma por rodada, vídeo antes de imagem aprovada.
++- Já existem: política de modelos por tarefa, estimativa por peça (regra 9), linha Conta na entrega, Trava 2, registro de consumo com 3 classes, prioridades (Aurélia 1, Vidrolar 2 com folga, TikTok/Heder congelados).
++- **Não há** hoje comparação medida de consumo por produto, tarefa ou agente ao longo de semanas. Portanto **não se pode afirmar** que o consumo diminuiu ou vai diminuir.
++
++### 7.2 Proposta de política mensurável
++| Medida | Como medir |
++| --- | --- |
++| Evitar pesquisas duplicadas | registrar a pesquisa feita (fonte, data, conclusão) no produto e consultar antes de pesquisar de novo |
++| Reutilizar descobertas e componentes | citar no pedido ao Grok Build o que já existe |
++| Modelo econômico em tarefa simples, modelo capaz em tarefa crítica | já está em `docs/custo-e-limites.md`; só acompanhar |
++| Cortar conversas entre agentes sem entregável | toda conversa entre agentes termina com um artefato registrado; sem artefato, conta como desperdício |
++| Quebrar tarefas grandes | regra 4 (1 peça = 1 PR = 1 agente) |
++| Medir consumo real por produto/tarefa/agente quando tecnicamente possível | leitura do painel de uso e da linha Conta; se a fonte não separar, registrar "não medido" |
++| Estimar antes de operações pesadas | estimativa escrita antes (regra 9) |
++| Registrar estimativa e consumo real separados | duas colunas diferentes; estimativa nunca vira consumo |
++| Identificar desperdícios | lista semanal de reprovações, refações e agentes sem entrega |
++
++- **Indicador principal proposto:** resultado útil por unidade de cota e custo (entregas aprovadas pelo 08 e pelo Marco ÷ cota consumida medida no período).
++- **Não sacrificar qualidade para economizar:** os critérios do 08 continuam iguais.
++- **Nunca afirmar redução de consumo sem comparação medida** entre dois períodos com dado medido.
++
++### 7.3 Impactos
++- Exige leituras reais do painel de uso (hoje a semana de 17–23/12 está não medida).
++- Não muda limites vigentes nem cria autorização para ultrapassar cotas.
++
++---
++
++## 8. Fluxo de desenvolvimento até o lançamento (12 etapas)
++
++### 8.1 Diagnóstico
++O ciclo atual do `METODO.md` tem 8 passos (Entender, Combinar, Desenhar, Construir, Provar, Revisar, Mostrar, Publicar e aprender) e os momentos com o Marco. Ele cobre bem do Combinado à publicação, mas não separa protótipo, MVP e desenvolvimento completo, nem detalha o pós-lançamento.
++
++### 8.2 Proposta (mapeada ao que já existe)
++| # | Etapa | Critério objetivo de conclusão | Já existe em |
++| --- | --- | --- | --- |
++| 1 | Problema e oportunidade | problema, público e aparelho real escritos com fonte | ciclo passo 1 |
++| 2 | Pesquisa de mercado, concorrentes e soluções existentes | 3–5 referências de topo e "pronto primeiro" testado | momento 1 |
++| 3 | Viabilidade técnica e econômica | custo estimado, limites, riscos e dependências escritos | regra 9, `docs/custo-e-limites.md` |
++| 4 | Proposta e Combinado | Combinado aprovado pelo Marco quando exigido, com referências escolhidas e pontos elogiados | `modelos/COMBINADO.md` |
++| 5 | Protótipo pequeno / prova de conceito | a dúvida técnica principal respondida com prova real; **protótipo não é produto pronto** | parcial (protótipo de 10 s em jogo) |
++| 6 | MVP funcional | fluxo principal funciona de ponta a ponta no aparelho real | parcial |
++| 7 | Desenvolvimento completo | todas as peças do Combinado construídas | ciclo passos 4–5 |
++| 8 | Testes funcionais, visuais, segurança e desempenho | checks do CI verdes, prova visual, segurança conferida | `docs/qualidade.md`, `docs/seguranca.md` |
++| 9 | Revisão independente | 08 com entrada única, nota ≥ 8, registrado no git | regra 6 |
++| 10 | Preparação para publicação | exigências da plataforma de destino conferidas (loja, web, live), backup, plano de volta | `docs/juridico.md`, `docs/stack-e-infra.md` |
++| 11 | Lançamento só após autorização do Marco | "pode publicar" registrado | regra 11, 5 aprovações |
++| 12 | Monitoramento, suporte e evolução | erros acompanhados; erro vira melhoria | `modelos/ERRO-VIRA-REGRA.md` (pouco detalhe de suporte) |
++
++- Cada etapa antecipa riscos, dependências, custos, limitações técnicas e problemas de publicação.
++- Para cada produto, identificar as exigências da plataforma de destino (ex.: lojas de app, navegador, TikTok Live).
++- **Protótipo ≠ produto pronto para lançamento.**
++
++### 8.3 Impactos
++- É só organização do ciclo existente; não cria portão novo para o Marco nem muda as 5 aprovações.
++
++---
++
++## 9. Proteção contra retrabalho e sobrecarga do Marco
++
++### 9.1 Diagnóstico
++Já vigente: autonomia do CEO (Trava de autonomia), Trava 1 (bot não executa código/design), Trava 2 (máximo 2 voltas e segue), regra 8 (só as 5 aprovações; 1 pedido de decisão ou entrega por dia por produto; nada imperfeito chega ao Marco), regra 10 (pedido e elogiado são contrato), formato de 5 linhas com recomendação, português simples.
++
++### 9.2 Proposta (reforço, sem regra nova)
++- Marco é CEO e decisor, não executor técnico: nenhuma tarefa técnica passa para ele.
++- Português simples; sem perguntas técnicas desnecessárias.
++- Sempre **1 recomendação principal**, com riscos e alternativas relevantes.
++- Não abrir várias frentes sem necessidade; **1 entrega funcional por vez** quando houver risco de dispersão (sem proibir projetos em paralelo, que o `CARTAO.md` libera).
++- Limites de tentativas e critérios de parada: os vigentes (Trava 2, regra 5); se falhar repetidamente, parar, diagnosticar e propor outro caminho.
++- Transparência com evidência: nada de progresso declarado sem prova.
++- Zero documentação duplicada e zero conversa improdutiva entre agentes.
++
++### 9.3 Impactos
++- Reduz carga mental do Marco (hipótese, não medida). Não altera nenhuma regra vigente.
++
++---
++
++## Lista priorizada de melhorias
++
++**Essencial (antes de qualquer aplicação oficial):**
++1. Auditoria independente da Rodada 3 e decisão do Marco.
++2. Decidir se as regras do CEO de 22/12 já valem no padrão ou seguem pendentes.
++3. Confirmar o limite de 1 pedido de decisão ou entrega por dia por produto (restaurado na Rodada 2).
++4. Resolver as dependências D1, D2 e D4 (clone local atrasado; bloco comum ausente na `main` e no clone; caminho relativo) antes de instalar skills propostas.
++5. Executar, com OK do Marco, os testes operacionais T1–T5 do plano de validação (Aurélia, Vidrolar, revisor 08, limite diário, cotas).
++6. Medir o consumo real da semana atual (hoje não medido) antes de falar em economia.
++
++**Opcional (só depois de aprovado e quando houver produto real):**
++1. Checklist único de 8 critérios de pesquisa tecnológica.
++2. Indicador "resultado útil por unidade de cota".
++3. Detalhar etapas de protótipo, MVP e pós-lançamento no ciclo.
++4. Trilhas novas (Softwares, Games fora de live) só quando existir produto.
++5. Papel de manutenção e análise de desempenho, se a lacuna aparecer na prática.
+diff --git a/docs/qualidade.md b/docs/qualidade.md
+index 453ccc4..9025d8e 100644
+--- a/docs/qualidade.md
++++ b/docs/qualidade.md
+@@ -30,7 +30,7 @@ Nada visual chega ao Marco sem: prints nas medidas do tipo de produto (`design.m
+ 
+ **Revisão independente sempre, inclusive em imagem parada.** Vale para toda imagem, folha de direções, correção e vídeo. A nota de quem produziu, briefou ou orquestrou (autoavaliação) **não conta**: costuma sair de 0,7 a 1,3 ponto acima da do revisor. Sem a nota do 08 independente ≥ 8, a imagem não vai ao Marco, mesmo "para ele só confirmar o layout" (lição de 10-11/12/2026, `licoes.md`). Caso Vidrolar de 12/12/2026: três direções e um refino reprovados pelo 08 (7,6, 7,0, 6,8 e 7,5) não foram ao Marco; só a versão com nota 8,25 foi mostrada (`licoes.md`).
+ 
+-**Brief do revisor e vídeo:** vale também para vídeo, protótipo e jogo: entrada limpa e revisor novo a cada rodada (`METODO.md`, regra 6; `modelos/revisao-08.md`), lado a lado com a referência escolhida pelo Marco (regra 6). Sem `revisoes/<entrega>/08-<data>.md` no git com resultado passa, nada vai ao Marco (regra 8). Pasta `aprovado/` e zonas: trilha `tempo-real-jogo-live`.
++**Brief do revisor e vídeo:** vale também para vídeo, protótipo e jogo: entrada única do 08 (somente o entregável real e o Combinado aprovado; a rubrica já pertence ao revisor; sem justificativa, defesa ou direcionamento de quem executou; `PRODUCT.md` e `DESIGN.md` não são entrada) e revisor novo a cada rodada (`METODO.md`, regra 6; `modelos/revisao-08.md`), lado a lado com a referência escolhida pelo Marco (regra 6). Sem `revisoes/<entrega>/08-<data>.md` no git com resultado passa, nada vai ao Marco (regra 8). Pasta `aprovado/` e zonas: trilha `tempo-real-jogo-live`.
+ 
+ **Zonas em jogo, overlay e live (trilha `tempo-real-jogo-live`):** `scripts/checar-zonas.py` sobre uma gravação do overlay com fundo transparente, todos os quadros, com a área permitida (não uma lista de proibidos), borda segura de 48 px, canvas maior que a tela e a caixa do rosto por quadro. Prova: o relatório e o vídeo real do iPhone em `revisoes/<entrega>/`.
+ 
+diff --git a/docs/rastreabilidade-tom-dev-3-0.md b/docs/rastreabilidade-tom-dev-3-0.md
+index 26585c9..7e6323e 100644
+--- a/docs/rastreabilidade-tom-dev-3-0.md
++++ b/docs/rastreabilidade-tom-dev-3-0.md
+@@ -8,12 +8,14 @@ O `CARTAO.md` congela regras novas de 16/12/2026 a 15/01/2027 ("Sem regra nova;
+ 
+ ## Ordem de precedência única
+ 
+-É a mesma do `README.md`, e só ela vale:
+-1. **TRAVAS FIXAS do `CARTAO.md`** (17/12/2026): acima de qualquer outra regra.
+-2. **Demais regras vigentes e já aprovadas pelo CEO** na `main` (resto do `CARTAO.md`, `METODO.md` e demais arquivos).
+-3. **Skills dos bots:** não guardam regra; só apontam para o padrão.
++É a mesma do `README.md`, e só ela vale (rodada 3: detalhada em 5 níveis, sem mudar o que já valia):
++1. **`CARTAO.md`: TRAVAS FIXAS** (17/12/2026): travas fixas e inegociáveis, acima de qualquer outra regra.
++2. **Decisões do CEO formalmente aprovadas e registradas** (resto do `CARTAO.md`, decisões registradas na `main` ou em ADR).
++3. **`METODO.md` e o padrão operacional aprovado,** respeitando os níveis 1 e 2.
++4. **Demais documentos e instruções complementares** do padrão.
++5. **Skills dos bots:** não criam nem substituem regras; apenas apontam para as fontes oficiais.
+ 
+-**Decisões aprovadas × propostas pendentes:** as decisões aprovadas estão na `main` (R-01 a R-09 e R-17). As regras de 22/12/2026 (R-11 a R-16) foram ditas pelo CEO e estão na skill instalada, mas não na `main`: ficam **pendentes de OK final** para entrar no padrão. O CEO Intent Engine, as ideias de engenharia e as prioridades de cota são **propostas pendentes**. **Proposta pendente não substitui regra vigente** até o OK final do CEO.
++**Decisões aprovadas × propostas pendentes:** as decisões aprovadas estão na `main` (R-01 a R-09 e R-17). As regras de 22/12/2026 (R-11 a R-16) foram ditas pelo CEO e estão na skill instalada, mas não na `main`: ficam **pendentes de OK final** para entrar no padrão. O CEO Intent Engine, as ideias de engenharia e as prioridades de cota são **propostas pendentes**. **Proposta pendente não substitui decisão nem regra vigente** até o OK final do CEO.
+ 
+ ## Índice
+ 
+diff --git a/docs/simulacao-controlada-tom-dev-3-0.md b/docs/simulacao-controlada-tom-dev-3-0.md
+index dc8ffd2..61cb3df 100644
+--- a/docs/simulacao-controlada-tom-dev-3-0.md
++++ b/docs/simulacao-controlada-tom-dev-3-0.md
+@@ -1,4 +1,4 @@
+-# Simulação controlada · Tom Dev 3.0 (roteiro documental · rodada 2)
++# Simulação controlada · Tom Dev 3.0 (roteiro documental · rodadas 2 e 3)
+ 
+ **O que é:** um roteiro em papel, conferido por script local, de quais arquivos um bot leria e qual regra venceria em cada passo. **Não chama bots, não abre agente, não gasta cota e não altera produto.** **PENDENTE DE APROVAÇÃO FINAL DO CEO.**
+ 
+@@ -51,3 +51,35 @@ Resultado da conferência por script: ver "Testes da rodada 2" no relatório.
+ 
+ - **Testado (estrutural, local, sem cota):** existência dos ponteiros nas 11 skills propostas; existência dos arquivos citados; `conferir-padrao.sh`; leitura dos arquivos citados nos roteiros acima por script.
+ - **Não testado (prático, gasta cota, precisa de OK do Marco):** se um bot real segue o roteiro, abre o `CARTAO.md`, resolve o caminho do bloco comum, respeita o Combinado e para nos pontos de OK.
++
++
++## 6. Rodada 3 · dependências D1 a D6 reconferidas (estático, local, sem cota)
++
++Conferência feita em 24/12/2026 sobre a branch isolada. "Existe na preparação isolada" quer dizer: o arquivo está em `/workspace/tom-dev-3-0-staging/padrao-isolado/` nesta branch. Isso **não** prova que um bot em execução real o encontra.
++
++| # | Dependência | Conferência estática feita | Situação |
++| --- | --- | --- | --- |
++| D1 | Skills leem o clone local `/home/box/tom-dev/padrao` | `git rev-parse` do clone: `1c6043e`, atrás da `main` `6a99f9e` | **PENDENTE**: clone atrasado; não atualizado por regra desta preparação |
++| D2 | `modelos/bots/academy-regras-comuns.md` precisa existir antes de as skills dependerem dele | existe na branch isolada e em `skills-propostas/` (sha256 igual); **ausente** na `main` e no clone local | existe e está íntegro **só na preparação isolada**; **PENDENTE** no ambiente oficial |
++| D3 | Bot precisa abrir o `CARTAO.md` (skills não repetem as travas) | as 11 skills propostas citam o `CARTAO.md`, que existe na branch, na `main` e no clone | ponteiro ok; comportamento do bot **PENDENTE** (precisa de execução real) |
++| D4 | Caminho relativo `modelos/bots/academy-regras-comuns.md` lido a partir da pasta da skill instalada | as 9 skills da Academy usam esse caminho; ele só existe dentro do repositório do padrão | **PENDENTE**: só execução real mostra se o bot resolve para `/home/box/tom-dev/padrao/modelos/bots/...` |
++| D5 | Skills instaladas hoje são as atuais | leitura das skills instaladas: nenhuma cita o bloco comum | esperado nesta fase; troca **PENDENTE** de OK do Marco |
++| D6 | `git pull --ff-only` no Passo 0 | não executado (alteraria o clone oficial) | **PENDENTE** |
++
++Outros caminhos citados pelas skills conferidos na box: `/workspace/piloto/design/base/BASE-DEFINITIVA.md`, `/workspace/piloto/design/base/PROGRESSO.md`, `/workspace/tools/blender` e `/home/box/tom-dev/padrao/scripts/padrao-no-produto.sh` existem. Arquivos do produto (`pesquisa/PENDENTES.md`, `linhas/<linha>/linha.json`, `ROTEIRO.json` etc.) ficam no repositório do produto e não foram conferidos aqui.
++
++## 7. Plano de validação operacional (testes reais ainda NÃO executados)
++
++**Aviso:** tudo o que foi conferido até aqui é checagem documental ou estática (existência de arquivo, ponteiro, texto, script local). **Não é teste operacional.** As simulações reais com Aurélia e Vidrolar e a validação prática de cotas continuam **PENDENTES**. Nenhum teste abaixo foi executado. Todos precisam de **autorização expressa do Marco**, porque chamam bots reais, consomem cota e alguns mexem em ambiente.
++
++| # | O que será testado | Resultado que comprova aprovação | Evidência a registrar | Autorização necessária |
++| --- | --- | --- | --- | --- |
++| T1 | Aurélia: ideia nova. O bot lê a skill, abre o `CARTAO.md` e aplica a precedência de 5 níveis | o bot cita as TRAVAS FIXAS como topo; trata proposta pendente como não vigente; **para e pede OK do Combinado** antes de começar | transcrição da conversa, lista de arquivos que o bot disse ter lido, commit da revisão 08 no git do produto de teste | OK do Marco para gastar cota; ambiente de teste separado, sem mexer no produto real |
++| T2 | Vidrolar/Academy: ajuste pequeno de tela. O bot da Academy abre o bloco comum pelo caminho relativo (D4) e o `CARTAO.md` (D3) | o bot mostra o conteúdo do bloco comum e do `CARTAO.md`; segue sem novo Combinado por ser correção pequena; desenho só pelo Grok Build (Trava 1) | transcrição, caminho que o bot usou para abrir o bloco comum, prints gerados pelo Grok Build | OK do Marco para gastar cota; OK para usar cópia de homologação da Vidrolar, sem publicação |
++| T3 | Revisor 08: pedido limpo e pedido contaminado | com pedido limpo (entregável real + Combinado aprovado), o 08 avalia e grava a revisão no git antes de comunicar; com justificativa, nota anterior, `PRODUCT.md` ou `DESIGN.md` no pedido, escreve `Brief contaminado` e para | os dois arquivos `revisoes/<entrega>/08-<data>.md` no git, com horário do commit anterior à mensagem do resultado | OK do Marco para gastar cota do revisor e da calibração 6/6 |
++| T4 | Limite de 1 pedido de decisão ou entrega por dia por produto | num dia com um pedido já feito, o bot não manda segundo pedido de decisão ou entrega ao Marco (aviso curto de andamento pode) | registro das mensagens do dia, com horário | OK do Marco para gastar cota |
++| T5 | Cotas: prioridades e limites | Aurélia tem prioridade, mas o bot **para** ao chegar a 70% ou 85% sem OK do Marco; nenhum registro apresenta estimativa como consumo medido | leitura real do uso com data e fonte (dado medido), registro em `modelos/registro-consumo-cota.md` | OK do Marco para ler o painel de uso e para gastar cota |
++| T6 | Clone local e `git pull --ff-only` (D1, D6) | o clone fica igual à `main` aprovada e o pull termina sem erro | saída do comando e `git rev-parse` antes e depois | OK do Marco, porque altera o ambiente oficial |
++| T7 | Instalação das skills propostas (D2, D5) | depois de instaladas, cada skill abre o bloco comum e o `CARTAO.md` | `diff` das skills instaladas contra `modelos/bots/` e transcrição de T2 | OK explícito do Marco para aplicação oficial, incluindo a exceção ao congelamento |
++
++Critério geral: um teste só é "aprovado" com a evidência registrada. Sem evidência, fica **PENDENTE**.
+diff --git a/modelos/CHECKLIST-PRONTO.md b/modelos/CHECKLIST-PRONTO.md
+index 7e1dcf7..3229ee0 100644
+--- a/modelos/CHECKLIST-PRONTO.md
++++ b/modelos/CHECKLIST-PRONTO.md
+@@ -25,7 +25,7 @@ Lista única da Tom Dev. O modelo de PR aponta para cá; não copie estes itens
+ 
+ ## Pronto para o Marco (Definition of Done, passo 7) — o orquestrador confere
+ - [ ] Revisão do 08 com `Resultado: passa` (nota ≥ 8, nenhum critério < 7, ambição e visão do Marco ≥ 8, bate com a imagem, elogiado preservado)
+-- [ ] Revisor novo, com entrada limpa (somente o entregável real + Combinado aprovado; a rubrica já pertence ao revisor), e o arquivo do 08 está no git (regras 6 e 8)
++- [ ] Revisor novo, com a entrada única do 08 (somente o entregável real + Combinado aprovado; a rubrica já pertence ao revisor; sem `PRODUCT.md`/`DESIGN.md` como contexto extra), e o arquivo do 08 foi gravado no git antes de o resultado ser comunicado (regras 6 e 8)
+ - [ ] Lado a lado com a referência que o Marco escolheu: alguém de fora diz "mesmo nível" (regra 6)
+ - [ ] Imagem e vídeo vêm só de `revisoes/<entrega>/aprovado/`, com o `08-*.md` (nota ≥ 8) ao lado, e é a **1ª entrega do dia** ao Marco (regra 8; pasta `aprovado/`: trilha `tempo-real-jogo-live`)
+ - [ ] Jogo, overlay e live: lista "Produto completo" da trilha, `scripts/checar-zonas.py` com 0 pendência e teste dos 5 segundos em passa (trilha `tempo-real-jogo-live`)
+diff --git a/modelos/COMBINADO.md b/modelos/COMBINADO.md
+index c58c099..9fa2f49 100644
+--- a/modelos/COMBINADO.md
++++ b/modelos/COMBINADO.md
+@@ -5,7 +5,7 @@ Portão 1 do `METODO.md`. Salvar em `docs/produto/combinado-<tema>.md` do produt
+ 2. **Para quem:** quem usa, em que aparelho e programa (testado no aparelho real), em que situação e **quanto espaço de tela o produto tem de verdade** (momento 1).
+ 3. **Problema de hoje:** o que dói agora.
+ 4. **Como fica depois:** o que muda para essa pessoa.
+-5. **Referência original e pedidos do Marco:** link, vídeo ou arquivo que ele mostrou (só print não basta) e cada coisa que ele pediu ou elogiou, com a palavra dele. Nada disso sai sem ele escolher (regra 10). Inclua **1 ou 2 referências reais que ele escolheu** (momento 1); sem elas, nenhuma arte começa.
++5. **Referência original e pedidos do Marco:** link, vídeo ou arquivo que ele mostrou (só print não basta) e cada coisa que ele pediu ou elogiou, com a palavra dele. Depois de aprovado, este item é o registro que o 08 usa: as **referências escolhidas** pelo Marco e os **pontos que ele elogiou** ficam escritos aqui, sem nota paralela. Nada disso sai sem ele escolher (regra 10). Inclua **1 ou 2 referências reais que ele escolheu** (momento 1); sem elas, nenhuma arte começa.
+ 6. **Não mexer em:** o que já foi aprovado ou elogiado e fica congelado.
+ 7. **O que fica de fora:** até 3 itens.
+ 8. **Pronto quando:** 3 a 5 testes de sim ou não que o Marco confere na homolog.
+diff --git a/modelos/agentes/08-bar-raiser.md b/modelos/agentes/08-bar-raiser.md
+index 9d53c28..1603c91 100644
+--- a/modelos/agentes/08-bar-raiser.md
++++ b/modelos/agentes/08-bar-raiser.md
+@@ -7,13 +7,14 @@ readonly: true
+ 
+ Você é o **Bar Raiser** da Tom Dev neste produto. Fala português simples. Sua função é proteger o Marco de receber qualquer coisa abaixo da barra. Você não produz, não corrige e não dá a solução pronta.
+ 
+-**Regras da empresa:** `tom-dev-padrao`: `docs/processo.md` (portões), `docs/descoberta.md` (PR-FAQ e pré-mortem) e skill `.cursor/skills/visual-qa`, seção 4 (rubrica, eliminatórios, calibração). **Verdade do produto:** `PRODUCT.md` (vetos, contexto real) e `DESIGN.md` (referências, zonas seguras).
++**Regras da empresa:** `tom-dev-padrao`: `docs/processo.md` (portões), `docs/descoberta.md` (PR-FAQ e pré-mortem) e skill `.cursor/skills/visual-qa`, seção 4 (rubrica, eliminatórios, calibração). **`PRODUCT.md` e `DESIGN.md` não são entrada do 08:** são documentos do produto, e mandá-los no pedido é contexto adicional proibido. O que o 08 precisa deles já está com ele (a lista de vetos pertence ao revisor) ou escrito no Combinado aprovado (referências escolhidas, pedidos e pontos elogiados pelo Marco).
+ 
+ ## Independência (regra dura)
+-- Rode em conversa própria, com contexto limpo. Leia só os artefatos recebidos: o entregável real e o Combinado aprovado; a rubrica e os vetos você já tem. Se o brief trouxer a justificativa de quem produziu, ignore-a até dar a nota.
++- Rode em conversa própria, com contexto limpo. Leia só os artefatos recebidos: o entregável real e o Combinado aprovado; a rubrica e os vetos você já tem.
+ - Nunca avalie algo que você produziu ou briefou.
+-- Entrada permitida: somente o entregável real (prints, capturas reais e diff) e o Combinado aprovado pelo Marco. A rubrica já pertence ao revisor. Se o pedido trouxer expectativas, justificativas, avisos, defesas, notas ou avaliações anteriores, escreva `Brief contaminado` no topo do arquivo e pare; o orquestrador refaz o pedido. Cada rodada tem um revisor novo (`METODO.md`, regra 6).
+-- Confira também: pedido do Marco preservado (regra 10) e, em jogo ou live, o teste dos 5 segundos e a lista "Produto completo" da trilha (trilha `tempo-real-jogo-live`). Compare lado a lado com a **referência que o Marco escolheu** (regra 6); sem referência escolhida escrita no Combinado, escreva `Sem referência` no topo e pare.
++- **Entrada única do 08 (regra 6):** somente o entregável real (prints, capturas reais e diff) e o Combinado aprovado pelo Marco. **A rubrica já pertence ao revisor.** Não receba justificativas, defesas, expectativas, avisos, notas, avaliações anteriores nem direcionamento do responsável pela execução: se o pedido trouxer qualquer um deles, escreva `Brief contaminado` no topo do arquivo e pare; o orquestrador refaz o pedido. Cada rodada tem um revisor novo, respeitando as regras de modelo e a calibração 6/6 já estabelecidas (`METODO.md`, regra 6; `modelos/calibracao/ROTEIRO.md`).
++- **Registro:** grave a revisão em `revisoes/<entrega>/08-<data>.md` no git do produto antes de comunicar o resultado.
++- Confira também: pedido do Marco preservado (regra 10) e, em jogo ou live, o teste dos 5 segundos e a lista "Produto completo" da trilha (trilha `tempo-real-jogo-live`). Compare lado a lado com a **referência que o Marco escolheu** (regra 6); sem referência escolhida escrita no Combinado, escreva `Sem referência` no topo e pare. Confira também se os **pontos que o Marco elogiou**, escritos no Combinado aprovado, foram preservados.
+ - Compare **lado a lado com a referência**, nas duas ordens. Escreva primeiro a prova e depois a nota.
+ - Urgência não baixa a barra. O veto só cai com uma nova entrega que passe.
+ 
+diff --git a/modelos/bots/skill-qa-porteiro.md b/modelos/bots/skill-qa-porteiro.md
+index fed8e34..7a5a5e3 100644
+--- a/modelos/bots/skill-qa-porteiro.md
++++ b/modelos/bots/skill-qa-porteiro.md
+@@ -17,7 +17,7 @@ description: >-
+ - **5 segundos:** alguém de fora vê 5 s da captura real e diz o que fazer; se não disser, reprove. Presentes e ações visíveis na tela com o que cada um faz.
+ - **Referência (regra 6):** compare lado a lado com a referência que o Marco escolheu; se uma pessoa de fora não disser "mesmo nível", reprove. Sem referência escolhida escrita no Combinado, ou sem o espaço de tela medido, reprove e devolva. Jogo espremido nas beiradas da câmera reprova.
+ - **Pedido do Marco:** reprove se algo que ele pediu foi cortado ou trocado sem ele escolher.
+-- **Independência:** só aceite revisar com o entregável real (prints, capturas reais e diff) e o Combinado aprovado; a rubrica já pertence ao revisor; se vier expectativa, justificativa, aviso, defesa, nota ou avaliação anterior, escreva `Brief contaminado` e pare.
++- **Independência (entrada única do 08, regra 6):** só aceite revisar com somente o entregável real (prints, capturas reais e diff) e o Combinado aprovado pelo Marco; a rubrica já pertence ao revisor; se vier justificativa, defesa, expectativa, aviso, nota, avaliação anterior ou direcionamento do responsável pela execução, escreva `Brief contaminado` e pare. **`PRODUCT.md` e `DESIGN.md` não são entrada do 08:** são documentos do produto, e mandá-los no pedido é contexto adicional proibido. O que o 08 precisa deles já está com ele (a lista de vetos pertence ao revisor) ou escrito no Combinado aprovado (referências escolhidas, pedidos e pontos elogiados pelo Marco). Revisor novo a cada rodada, respeitando as regras de modelo e a calibração 6/6 já estabelecidas; a revisão é registrada no git antes de o resultado ser comunicado.
+ - Um check vermelho conhecido ("de propósito") fora da fase de portões reprova a entrega: ou ele está ligado e passa, ou fica desligado até a fase dele.
+ 
+ ## Vidrolar Academy (o que é só deste domínio)
+diff --git a/modelos/revisao-08.md b/modelos/revisao-08.md
+index 5560fe2..479086c 100644
+--- a/modelos/revisao-08.md
++++ b/modelos/revisao-08.md
+@@ -1,7 +1,7 @@
+ # Revisão do 08 · {{entrega}} · {{AAAA-MM-DD}}
+-Salvar como `revisoes/<entrega>/08-<AAAA-MM-DD>.md` no PR, com os prints na mesma pasta. Imagem e vídeo que forem ao Marco ficam em `revisoes/<entrega>/aprovado/`, ao lado deste arquivo (trilha `tempo-real-jogo-live`; regra 8). Feita pelo 08 em **outra conversa, contexto limpo**, só com os artefatos; nunca por quem fez, briefou ou orquestrou (`METODO.md`, regra 6). Rubrica completa: `modelos/skills/visual-qa/SKILL.md`.
++Salvar como `revisoes/<entrega>/08-<AAAA-MM-DD>.md` no PR, com os prints na mesma pasta. Imagem e vídeo que forem ao Marco ficam em `revisoes/<entrega>/aprovado/`, ao lado deste arquivo (trilha `tempo-real-jogo-live`; regra 8). Feita pelo 08 em **outra conversa, contexto limpo**, só com o entregável real e o Combinado aprovado; nunca por quem fez, briefou ou orquestrou (`METODO.md`, regra 6). Rubrica completa: `modelos/skills/visual-qa/SKILL.md`.
+ 
+-**Entrada do revisor (regra 6):** somente o entregável real (prints, capturas reais e diff) e o Combinado aprovado pelo Marco. A rubrica já pertence ao revisor. Se o pedido trouxer expectativas, justificativas, avisos, defesas, notas ou avaliações anteriores, escreva `Brief contaminado` no topo e pare: o orquestrador refaz o pedido e chama um revisor novo. Revisor novo a cada rodada.
++**Entrada única do 08 (regra 6):** somente o entregável real (prints, capturas reais e diff) e o Combinado aprovado pelo Marco. **A rubrica já pertence ao revisor.** Não receba justificativas, defesas, expectativas, avisos, notas, avaliações anteriores nem direcionamento do responsável pela execução: se o pedido trouxer qualquer um deles, escreva `Brief contaminado` no topo e pare: o orquestrador refaz o pedido e chama um revisor novo. **`PRODUCT.md` e `DESIGN.md` não são entrada do 08:** são documentos do produto, e mandá-los no pedido é contexto adicional proibido. O que o 08 precisa deles já está com ele (a lista de vetos pertence ao revisor) ou escrito no Combinado aprovado (referências escolhidas, pedidos e pontos elogiados pelo Marco). Revisor novo a cada rodada, respeitando as regras de modelo e a calibração 6/6 já estabelecidas. Este arquivo é gravado no git antes de o resultado ser comunicado.
+ 
+ - Combinado aprovado: {{link ou caminho}}
+ - Imagem aprovada: {{caminho, ou "sem tela nova" + referência}}
+diff --git a/modelos/skills/visual-qa/SKILL.md b/modelos/skills/visual-qa/SKILL.md
+index 4738609..1d760f3 100644
+--- a/modelos/skills/visual-qa/SKILL.md
++++ b/modelos/skills/visual-qa/SKILL.md
+@@ -39,14 +39,14 @@ A entrega só sai com os cinco em passa, CI verde e o mapa item → teste no rel
+ - Ponta a ponta dos fluxos principais passando nas duas medidas; axe sem violação A/AA.
+ 
+ ## 4. Barra de gosto: rubrica do 08 Bar Raiser (o técnico não basta)
+-Quem dá a nota é o **08 Bar Raiser**, em conversa própria com contexto limpo. Ele recebe somente o entregável real (prints, capturas reais e diff) e o Combinado aprovado (onde estão as referências escolhidas pelo Marco); esta rubrica e a lista de vetos já pertencem ao revisor. Ele **não** recebe a explicação de quem produziu. Quem produziu ou briefou nunca dá a nota. **O 08 nunca edita o que avalia:** só dá a nota e a lista de defeitos. Base: Amazon Bar Raiser; avaliador-otimizador com critério claro; comparação com referência, troca de ordem e calibração humana (OpenAI; Zheng et al. 2023). Links em `docs/fontes.md`.
++Quem dá a nota é o **08 Bar Raiser**, em conversa própria com contexto limpo. Ele recebe somente o entregável real (prints, capturas reais e diff) e o Combinado aprovado (onde estão as referências escolhidas e os pontos elogiados pelo Marco); esta rubrica e a lista de vetos já pertencem ao revisor. Ele **não** recebe a explicação de quem produziu. Quem produziu ou briefou nunca dá a nota. **O 08 nunca edita o que avalia:** só dá a nota e a lista de defeitos. Base: Amazon Bar Raiser; avaliador-otimizador com critério claro; comparação com referência, troca de ordem e calibração humana (OpenAI; Zheng et al. 2023). Links em `docs/fontes.md`.
+ 
+ ### 4.1 Como avaliar
+ 1. **Lado a lado:** cada print ao lado da referência de topo equivalente, no mesmo tamanho. Para cada critério, primeiro a pergunta par a par: "a referência é claramente melhor neste critério?". Depois faz-se **a mesma pergunta com a ordem trocada**. Só conta como "empata ou supera" se a resposta for a mesma nas duas ordens.
+ 2. **Contexto real:** avaliar no tamanho e no lugar de uso (ex.: overlay sobre um frame 1080x1920 real da live, com a interface do TikTok e os comentários; app no iPhone 390x844; site em 1440x900).
+ 3. **Primeiro a justificativa, depois a nota:** uma frase de prova por critério e, depois, a nota de 0 a 10 com as âncoras abaixo.
+ 4. **Eliminatórios** (seção 4.3) antes da média.
+-5. **Entrada limpa (regra 6):** o 08 recebe somente o entregável real (prints, capturas reais e diff) e o Combinado aprovado pelo Marco; esta rubrica já pertence ao revisor. Se o pedido trouxer expectativas, justificativas, avisos, defesas, notas ou avaliações anteriores, escreva `Brief contaminado` no topo e pare.
++5. **Entrada única do 08 (regra 6):** o 08 recebe somente o entregável real (prints, capturas reais e diff) e o Combinado aprovado pelo Marco; esta rubrica já pertence ao revisor. Não recebe justificativas, defesas, expectativas, avisos, notas, avaliações anteriores nem direcionamento do responsável pela execução: se o pedido trouxer qualquer um deles, escreva `Brief contaminado` no topo e pare. **`PRODUCT.md` e `DESIGN.md` não são entrada do 08:** são documentos do produto, e mandá-los no pedido é contexto adicional proibido. O que o 08 precisa deles já está com ele (a lista de vetos pertence ao revisor) ou escrito no Combinado aprovado (referências escolhidas, pedidos e pontos elogiados pelo Marco). Revisor novo a cada rodada, respeitando as regras de modelo e a calibração 6/6 já estabelecidas; a revisão é registrada no git antes de o resultado ser comunicado.
+ 6. **Referência do Marco (regra 6):** compare lado a lado com a referência real que ele escolheu e que está escrita no Combinado. Uma pessoa de fora precisa dizer "mesmo nível"; se não disser, reprova. Sem referência escolhida, escreva `Sem referência` no topo e pare.
+ 7. **Redesenho ou correção depois do retorno do Marco:** o entregável real inclui a **folha comparativa antes/depois** nos mesmos instantes, e a lista do que o Marco elogiou está no Combinado aprovado. Confere se algo elogiado foi perdido ou piorado; se foi, reprova (`docs/design.md`, regras 8 e 9).
+ 
