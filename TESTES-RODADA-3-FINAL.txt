@@ -1,0 +1,91 @@
+TESTES · Rodada 3 ajustes pontuais T3/T5 · 24/12/2026 14:40 (horário de Brasília) · branch homolog/tom-dev-3-0 · HEAD 57c90a3bb36565a7bde3db7ea9fa60d6c55b5497 · base 9cdd343
+
+== git log
+57c90a3 Rodada 3 final: T3 com três cenários em conversas independentes e revisores novos; T5 separado em simulação (T5-A) e consumo real (T5-B)
+9cdd343 Rodada 3 complementar: onde o 08 encontra vetos, referências, elogios e critérios da categoria; proposta com pesquisa proativa (6 gatilhos), xAI x ferramentas externas, jogos/softwares fora das trilhas, indicadores de eficiência (7 fatores); plano T1-T7 com 6 campos
+b188da8 Rodada 3 Parte B: proposta de arquitetura do ecossistema (diagnóstico, proposta e impactos; PROPOSTA PARA APROVAÇÃO, não é regra)
+a4d39c1 Rodada 3: precedência única em 5 níveis, entrada única do 08 com PRODUCT.md/DESIGN.md fora, Combinado com referências e elogios, D1-D6 reconferidas e plano de validação operacional
+== git status --short
+?? scripts/__pycache__/
+== git diff --stat 9cdd343..HEAD
+ docs/simulacao-controlada-tom-dev-3-0.md | 27 +++++++++++++++++++--------
+ 1 file changed, 19 insertions(+), 8 deletions(-)
+== git diff --stat pre-tom-dev-3-0..HEAD
+ CHANGELOG.md                                       |  16 ++
+ METODO.md                                          |  31 ++-
+ README.md                                          |  16 +-
+ docs/como-o-marco-usa.md                           |  12 +-
+ docs/custo-e-limites.md                            |  22 +-
+ docs/organograma.md                                |   6 +-
+ docs/processo.md                                   |   2 +-
+ ...proposta-arquitetura-ecossistema-tom-dev-3-0.md | 241 +++++++++++++++++++++
+ docs/qualidade.md                                  |   4 +-
+ docs/rastreabilidade-tom-dev-3-0.md                |  67 ++++++
+ docs/regras-ceo-tom-dev-3-0.md                     |  45 ++++
+ docs/simulacao-controlada-tom-dev-3-0.md           | 142 ++++++++++++
+ docs/sobras-para-arquivar.md                       |  24 ++
+ modelos/AGENTS.md                                  |   2 +-
+ modelos/CHECKLIST-PRONTO.md                        |   2 +-
+ modelos/COMBINADO.md                               |  10 +-
+ modelos/agentes/08-bar-raiser.md                   |  12 +-
+ modelos/bots/academy-regras-comuns.md              |  20 ++
+ modelos/bots/memoria-e-revisao-automatica.md       |   2 +-
+ modelos/bots/skill-artista-3d.md                   |  16 +-
+ modelos/bots/skill-autor-manual.md                 |  16 +-
+ modelos/bots/skill-coordenador-academy.md          |  12 +-
+ modelos/bots/skill-cto-produto.md                  |  73 ++-----
+ modelos/bots/skill-dados-erp.md                    |  16 +-
+ modelos/bots/skill-engenheiro-realtime.md          |  17 +-
+ modelos/bots/skill-especialista-linha.md           |  16 +-
+ modelos/bots/skill-pesquisador-fontes.md           |  16 +-
+ modelos/bots/skill-qa-porteiro.md                  |  12 +-
+ modelos/bots/skill-tom-dev-organograma.md          |  45 ++--
+ modelos/bots/skill-ux-ui.md                        |  16 +-
+ modelos/registro-consumo-cota.md                   |  12 +
+ modelos/revisao-08.md                              |  19 +-
+ modelos/skills/visual-qa/SKILL.md                  |   6 +-
+ trilhas/tempo-real-jogo-live/README.md             |   2 +-
+ 34 files changed, 753 insertions(+), 217 deletions(-)
+
+== conferir-padrao.sh
+exit=0
+Padrão coerente: 0 pendência.
+
+== CARTAO.md vs pre-tom-dev-3-0
+linhas de diff: 0
+cmp: idêntico byte a byte
+c379290374c1217e78fa1961f434cebe5955b356f868d51119a1b65bc8d4453d  CARTAO.md
+-- travas fixas:
+3
+-- congelamento:
+## Congelamento de regras (16/12/2026 a 15/01/2027)
+Sem regra nova; só conserto de check que bloqueia erro já acontecido. Exceção: tamanhos reais de iPhone (`METODO.md`, seção 5).
+-- xAI:
+- Só ecossistema xAI (Marco, 16/12/2026).
+-- limite diário:
+trilhas/tempo-real-jogo-live/README.md
+METODO.md
+docs/como-o-marco-usa.md
+-- arquivos apagados/renomeados desde a base: 0
+
+== T3/T5
+93:- **Pré-condições:** autorização expressa do Marco; 
+110:#### T5-A · Simulação (comprova apenas a interpretação das regras)
+118:#### T5-B · Validação com consumo real
+
+== skills-propostas x modelos/bots
+diff -r: 0 diferenças
+
+== Ambientes oficiais
+GitHub main: 6a99f9e91e9f158fd515aad98e55f71ed3cc44ff
+branch homolog no GitHub: 0
+main local do clone isolado: 6a99f9e
+clone local /home/box/tom-dev/padrao: 1c6043e main
+?? scripts/__pycache__/
+skills instaladas x backup: idêntico
+== backups
+/workspace/backups/pre-tom-dev-3-0-2026-12-23/skills-instaladas-backup.tar.gz: OK
+/workspace/backups/pre-tom-dev-3-0-2026-12-23/tom-dev-padrao-github-oficial.bundle: OK
+/workspace/backups/pre-tom-dev-3-0-2026-12-23/tom-dev-padrao-local.bundle: OK
+The bundle uses this hash algorithm: sha1
+tag pre-tom-dev-3-0 = 6a99f9e
